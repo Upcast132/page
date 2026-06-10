@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UPCAST-01 — Full de dades</title>
+<meta name="description" content="Portafoli d'Upcast: mecatrònica, informàtica, electrònica embeguda i homelab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F7F8F6;
+    --ink:#1A1F1D;
+    --blau:#0B5FA5;
+    --regla:#C9CFCB;
+    --fons-suau:#EDF1EF;
+    --ambre:#B97309;
+    --mono:'IBM Plex Mono',monospace;
+    --sans:'IBM Plex Sans',sans-serif;
+    --cond:'IBM Plex Sans Condensed',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.55;
+  }
+  a{color:var(--blau)}
+  a:focus-visible{outline:2px solid var(--blau);outline-offset:3px}
+  .full{max-width:960px;margin:0 auto;padding:0 24px 80px}
+
+  /* Capçalera tipus datasheet */
+  .barra{
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:3px solid var(--ink);
+    padding:18px 0 10px;
+    font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;
+  }
+  .barra .ref{font-weight:600}
+  .barra .rev{color:#5a625f}
+  header.titol{padding:40px 0 28px;border-bottom:1px solid var(--regla)}
+  .part{
+    font-family:var(--cond);font-weight:700;
+    font-size:clamp(2.6rem,7vw,4.2rem);
+    line-height:1;letter-spacing:-.01em;
+  }
+  .part span{color:var(--blau)}
+  .subtitol{
+    margin-top:10px;font-size:1.15rem;font-weight:500;max-width:46ch;
+  }
+  .tagline{
+    margin-top:6px;font-family:var(--mono);font-size:.85rem;color:#4c5451;
+  }
+
+  /* Etiquetes de secció */
+  h2{
+    font-family:var(--cond);font-weight:700;font-size:1.05rem;
+    letter-spacing:.12em;text-transform:uppercase;
+    border-bottom:2px solid var(--ink);
+    padding-bottom:6px;margin:48px 0 18px;
+    display:flex;align-items:baseline;gap:10px;
+  }
+  h2::after{content:'';flex:1;border-bottom:1px solid var(--regla);transform:translateY(-3px)}
+
+  /* Dues columnes: característiques + descripció */
+  .dues{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+  @media(max-width:720px){.dues{grid-template-columns:1fr;gap:0}}
+  ul.car{list-style:none}
+  ul.car li{
+    padding:8px 0 8px 22px;position:relative;
+    border-bottom:1px dotted var(--regla);font-size:.95rem;
+  }
+  ul.car li::before{
+    content:'▸';position:absolute;left:2px;color:var(--blau);
+  }
+  .descripcio p{margin-bottom:14px;max-width:60ch}
+
+  /* Aplicacions / projectes */
+  .apps{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--regla);border:1px solid var(--regla)}
+  @media(max-width:720px){.apps{grid-template-columns:1fr}}
+  .app{background:var(--paper);padding:20px}
+  .app:hover{background:var(--fons-suau)}
+  .app .num{font-family:var(--mono);font-size:.72rem;color:var(--blau);letter-spacing:.08em}
+  .app h3{font-family:var(--cond);font-size:1.25rem;font-weight:700;margin:4px 0 8px}
+  .app p{font-size:.92rem;color:#39413e;margin-bottom:12px}
+  .app .tags{font-family:var(--mono);font-size:.72rem;color:#5a625f}
+
+  /* Pinout */
+  .pinout-wrap{display:flex;justify-content:center;padding:10px 0}
+  .pinout-wrap svg{max-width:560px;width:100%;height:auto}
+  .pin-link{cursor:pointer}
+  .pin-link text{fill:var(--blau);text-decoration:underline}
+  .pin-link:hover text{fill:var(--ambre)}
+  .nota-pin{font-family:var(--mono);font-size:.75rem;color:#5a625f;text-align:center;margin-top:6px}
+
+  /* Taules d'especificacions */
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  caption{text-align:left;font-family:var(--mono);font-size:.72rem;color:#5a625f;padding-bottom:6px}
+  th{
+    font-family:var(--cond);text-transform:uppercase;letter-spacing:.08em;
+    font-size:.78rem;text-align:left;
+    border-top:2px solid var(--ink);border-bottom:1px solid var(--ink);
+    padding:8px 10px;background:var(--fons-suau);
+  }
+  td{border-bottom:1px solid var(--regla);padding:9px 10px;vertical-align:top}
+  td.mono{font-family:var(--mono);font-size:.82rem}
+  tr:hover td{background:var(--fons-suau)}
+
+  .avis{
+    margin-top:14px;font-family:var(--mono);font-size:.75rem;
+    color:var(--ambre);border-left:3px solid var(--ambre);padding-left:10px;
+  }
+
+  footer{
+    margin-top:64px;border-top:3px solid var(--ink);
+    padding-top:16px;
+    font-family:var(--mono);font-size:.75rem;color:#5a625f;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  }
+</style>
+</head>
+<body>
+<div class="full">
+
+  <div class="barra">
+    <span class="ref">UPCAST-01</span>
+    <span class="rev">FULL DE DADES · REV 1.0 · JUNY 2026</span>
+  </div>
+
+  <header class="titol">
+    <h1 class="part">UPCAST<span>-01</span></h1>
+    <p class="subtitol">Estudiant de mecatrònica i informàtica. Node de propòsit general per a programari, electrònica embeguda i xarxes.</p>
+    <p class="tagline">encapsulat: humà · alimentació: cafè · plataforma: GNU/Linux</p>
+  </header>
+
+  <div class="dues">
+    <section>
+      <h2>Característiques</h2>
+      <ul class="car">
+        <li>Desenvolupament de programari: C/C++, Python, Node.js</li>
+        <li>Electrònica embeguda: AVR, Arduino, ESP32</li>
+        <li>Administració de sistemes GNU/Linux (Artix, Arch)</li>
+        <li>Xarxes: WireGuard, Tailscale, DNS, correu autoallotjat</li>
+        <li>Homelab actiu sota el domini upcast.cat</li>
+        <li>Idiomes: català, castellà, anglès</li>
+      </ul>
+    </section>
+
+    <section class="descripcio">
+      <h2>Descripció general</h2>
+      <p>L'UPCAST-01 és un estudiant de mecatrònica i informàtica optimitzat per aprendre desmuntant coses. Integra perifèrics de soldadura, una pila de xarxa completa i un planificador d'hores de son poc fiable.</p>
+      <p>Funciona de manera estable sobre GNU/Linux en maquinari modest sense degradació funcional. Prefereix les eines simples, els binaris estàtics i els sistemes que es poden entendre de dalt a baix.</p>
+      <p>Aquest full de dades documenta les aplicacions típiques del component, el pinout de contacte i les condicions de funcionament recomanades.</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>Aplicacions típiques</h2>
+    <div class="apps">
+      <article class="app">
+        <div class="num">APP-01</div>
+        <h3>Orquestrador multi-bot</h3>
+        <p>Flota de bots Mineflayer que construeix estructures mapart en servidors anàrquics, amb recorregut bustrofèdic, persistència atòmica i telemetria en temps real sobre HTML5 Canvas.</p>
+        <div class="tags">Node.js · Mineflayer · Canvas</div>
+      </article>
+      <article class="app">
+        <div class="num">APP-02</div>
+        <h3>Taula periòdica en LCD 20×4</h3>
+        <p>Consulta interactiva de vuit camps per element en un LCD de caràcters, amb debounce correcte i auto-repeat sense bloquejar el bucle principal.</p>
+        <div class="tags">Arduino · C++ · LCD HD44780</div>
+      </article>
+      <article class="app">
+        <div class="num">APP-03</div>
+        <h3>speech-to-text-to-teto</h3>
+        <p>Canalització de reconeixement de veu amb faster-whisper i síntesi d'àudio a partir de mostres WAV d'un banc de veu, sense dependències pesades.</p>
+        <div class="tags">Python · faster-whisper · àudio</div>
+      </article>
+      <article class="app">
+        <div class="num">APP-04</div>
+        <h3>Homelab upcast.cat</h3>
+        <p>VPS amb túnel WireGuard i servidor de correu Stalwart, xarxa privada amb Tailscale i serveis autoallotjats sota domini propi.</p>
+        <div class="tags">Linux · WireGuard · Stalwart</div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>Pinout de contacte</h2>
+    <div class="pinout-wrap">
+      <svg viewBox="0 0 560 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagrama de pins amb enllaços de contacte">
+        <!-- cos del xip -->
+        <rect x="200" y="30" width="160" height="240" fill="#EDF1EF" stroke="#1A1F1D" stroke-width="2"/>
+        <path d="M 264 30 A 16 16 0 0 0 296 30" fill="#F7F8F6" stroke="#1A1F1D" stroke-width="2"/>
+        <circle cx="218" cy="50" r="5" fill="#1A1F1D"/>
+        <text x="280" y="150" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="15" font-weight="600" fill="#1A1F1D">UPCAST-01</text>
+        <text x="280" y="170" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" fill="#5a625f">DIP-8 · 2026</text>
+
+        <!-- potes esquerra -->
+        <g stroke="#1A1F1D" stroke-width="2">
+          <line x1="160" y1="60"  x2="200" y2="60"/>
+          <line x1="160" y1="115" x2="200" y2="115"/>
+          <line x1="160" y1="170" x2="200" y2="170"/>
+          <line x1="160" y1="225" x2="200" y2="225"/>
+          <line x1="360" y1="60"  x2="400" y2="60"/>
+          <line x1="360" y1="115" x2="400" y2="115"/>
+          <line x1="360" y1="170" x2="400" y2="170"/>
+          <line x1="360" y1="225" x2="400" y2="225"/>
+        </g>
+
+        <!-- etiquetes esquerra -->
+        <g font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="end">
+          <text x="150" y="64" fill="#1A1F1D">1 · VCC</text>
+          <a class="pin-link" href="mailto:hola@upcast.cat"><text x="150" y="119">2 · CORREU</text></a>
+          <a class="pin-link" href="https://github.com/upcast"><text x="150" y="174">3 · GIT</text></a>
+          <a class="pin-link" href="https://osu.ppy.sh"><text x="150" y="229">4 · OSU!</text></a>
+        </g>
+        <!-- etiquetes dreta -->
+        <g font-family="IBM Plex Mono,monospace" font-size="13" text-anchor="start">
+          <text x="410" y="64" fill="#1A1F1D">GND · 8</text>
+          <text x="410" y="119" fill="#5a625f">NC · 7</text>
+          <a class="pin-link" href="https://upcast.cat/feed.xml"><text x="410" y="174">RSS · 6</text></a>
+          <a class="pin-link" href="https://upcast.cat"><text x="410" y="229">WEB · 5</text></a>
+        </g>
+      </svg>
+    </div>
+    <p class="nota-pin">VCC: connecteu-hi cafè. NC: reservat per a projectes futurs.</p>
+  </section>
+
+  <section>
+    <h2>Condicions de funcionament</h2>
+    <table>
+      <caption>T<sub>A</sub> = ambient, tret que s'indiqui el contrari</caption>
+      <thead>
+        <tr><th>Paràmetre</th><th>Condicions</th><th>Mín</th><th>Típ</th><th>Màx</th><th>Unitat</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Streams a osu!</td><td class="mono">Wacom CTL-472 · tecles Q/E</td><td class="mono">180</td><td class="mono">190</td><td class="mono">200</td><td class="mono">BPM</td></tr>
+        <tr><td>Sessions de homelab</td><td class="mono">SSH + tmux</td><td class="mono">1</td><td class="mono">—</td><td class="mono">n/d</td><td class="mono">h</td></tr>
+        <tr><td>Maquinari mínim tolerat</td><td class="mono">AMD A6 · 8 GB RAM</td><td class="mono" colspan="3">verificat en producció</td><td class="mono">—</td></tr>
+        <tr><td>Idiomes de sortida</td><td class="mono">interfície nativa</td><td class="mono" colspan="3">CA · ES · EN</td><td class="mono">—</td></tr>
+      </tbody>
+    </table>
+    <p class="avis">⚠ Operar el component per sobre dels valors màxims pot provocar refactoritzacions imprevistes.</p>
+  </section>
+
+  <footer>
+    <span>UPCAST-01 · upcast.cat</span>
+    <span>Aquest full de dades descriu una persona, no un circuit integrat.</span>
+  </footer>
+
+</div>
+</body>
+</html>
